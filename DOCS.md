@@ -1,0 +1,71 @@
+# rsg-customs documentation
+
+> **For FiveM for GTA V Enhanced only.**
+
+## Overview
+The server owns the prices, the payment and the saved build of every car. The client previews and sends what the player picked. Data source: the decompiled scripts `carmod_shop.c`, `carwash1.c` and `carwash2.c`.
+
+## Requirements
+rsg-core 2.14.3, rsg-dealership 1.10.0, oxmysql. Optional: rsg-economy (prices, sales tax), rsg-anticheat (told before the car is moved).
+
+## A build
+A build is a table of whole numbers, with one key per thing that can be changed (`shared/parts.lua`). Anything it does not name is stock.
+- It is stored per plate and put in the state bag `rsg_customs` (`{ rev, build }`) of the car. The game that controls the car puts the parts on. The colour of the headlights and the tyre settings are set by every game for itself, because the game does not pass them on.
+- A car from the dealership gets a random colour each time it is collected. From the first payment on it keeps the colours it had in the shop.
+- Leaving the shop, dropping out of the car, disconnecting and stopping the resource all put the paid build back.
+
+## Prices
+- `Config.Prices`: one price, or a list with a price per level. `Config.CarValue` makes upgrades cheaper on cheap cars and dearer on expensive ones: price x square root of (list price / `base`), between `min` and `max`.
+- Every price goes through rsg-economy as `service`, once per visit, so the price shown is the price paid. The server refuses a payment above the total on the player's screen.
+- Back to stock is free, except paint. Another wheel type counts as another wheel.
+- Payment comes from the first account in `Config.PayFrom` that can pay the whole amount.
+- Ledger reasons: `service:customs`, `service:repair`, `service:carwash`, `refund:customs`.
+- Repairs cost the price of the dealership for the same damage x `Config.Repair`, at least `Config.RepairMin`.
+
+## Configuration
+`shared/config.lua`:
+| Option | Purpose |
+|---|---|
+| `OpenKey`, `Radius` | The key and the distance of the prompt |
+| `PayFrom`, `Prices`, `CarValue` | Money |
+| `Repair`, `RepairMin` | Repairs, or `Repair = false` |
+| `HideHsw` | Leaves out the upgrades of Hao's Special Works |
+| `Cooldown` | Milliseconds between payments |
+| `Wash` | Price, speed, biggest vehicle, view distance and blip of the car washes |
+| `Blip` | Blip of the shops, or `false` |
+| `LogBuild`, `LogRepair`, `LogWash`, `LogAlert` | Discord log |
+
+`shared/locations.lua` holds the doors, work bays, exits and shutters of the shops, and the way through the washes with their machines. The work bays of Burton and Harmony are worked out from the other shops and should be checked in game.
+
+## Who can use it
+- Shops: the owner, at the wheel, of a car that was collected at rsg-dealership. One car per shop at a time.
+- Washes: anybody at the wheel of a car or motorcycle that fits. One at a time.
+
+## Why the E key
+The player sits in the car, where rsg-target is off.
+
+## Exports
+Server: `GetBuild(plate)` (the saved build or `nil`), `IsInShop(src)`. Client: `IsOpen()`.
+
+## Events used
+From rsg-dealership (server): `rsg-dealership:server:carSpawned (vehicle, plate)`, `rsg-dealership:server:carGone (plate)`, and the export `GetSpawnedCar(netId)`.
+
+## Database
+`rsg_customs_vehicles`: `plate` (key), `build` (JSON), `spent`, `updated`. A row is removed when the car is repossessed or the character of its owner is deleted.
+
+## Security
+- The server checks distance, the driver, the owner, being alive, every key and value, the price and a cooldown.
+- When saving fails, the money is given back.
+- Per-player state is cleared on disconnect and on a character change.
+
+## Discord log
+Channel `customs`: `set rsg_webhook_customs "..."`. Events: `build`, `repair`, `wash`. Switches: `Config.LogBuild`, `Config.LogRepair`, `Config.LogWash`, `Config.LogAlert`.
+
+## Left out
+Hao's Special Works upgrades, interior and dashboard colours, roof liveries, vehicle extras and the LS Car Meet.
+
+## Not tested in game
+To check: the shutters, how the car stands in each bay, the camera in the small shops, the names of parts, how the build comes back on collecting, and the rollers, soap and sound of the washes.
+
+## Support
+https://buymeacoffee.com/rexshack | https://rexshack.tebex.store
