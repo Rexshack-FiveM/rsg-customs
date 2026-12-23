@@ -108,9 +108,14 @@ end
 Callback.register('begin', function(src, index, net, seen)
     local d, err = Customs.player(src)
     if not d then return fail(err) end
-    local shop = Shops[math.tointeger(index) or 0]
+    index = math.tointeger(index) or 0 -- also the key of the shop's hold, so '1' and 1.0 must not count as other shops
+    local shop = Shops[index]
     if not shop or not near(src, shop, 5.0) then return fail('err_far') end
     if sessions[src] then leave(src) end
+    local holder = taken[index]
+    if holder and sessions[holder] and not (GetPlayerName(holder) and core:IsDead(holder) == false and near(holder, shop, 10.0)) then
+        leave(holder) -- they are gone or knocked out: the shop is free
+    end
     if taken[index] then return fail('err_taken') end
     local veh = Customs.driven(src, net)
     if not veh then return fail('err_driver') end

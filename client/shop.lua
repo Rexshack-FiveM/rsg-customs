@@ -281,10 +281,11 @@ page_('reset', function()
 end)
 
 page_('pay', function()
+    local paid = copy(draft) -- the player can go on changing things while the server answers
     local res = Callback.await('pay', changes(), (total()))
     if not res or not res.ok then return { ok = false, err = res and res.err or 'err_generic' } end
     saved = res.build
-    own = copy(draft)
+    own = paid
     PlaySoundFrontend(-1, 'PURCHASE', 'HUD_LIQUOR_STORE_SOUNDSET', true)
     local out = at.id and open and page(at.id, at.tab) or { ok = true, total = 0, count = 0 }
     out.cash, out.bank, out.paid = res.cash, res.bank, res.paid

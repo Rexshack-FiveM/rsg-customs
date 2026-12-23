@@ -40,6 +40,12 @@ See DOCS.md for details.
 Uses the shared webhook system of rsg-core, channel `customs`. Set `set rsg_webhook_customs "https://discord.com/api/webhooks/..."` (or the default `set rsg_webhook`) in server.cfg. Nothing is sent until a webhook is set.
 Logged: paid changes (`Config.LogBuild`, alert level from `Config.LogAlert`), repairs (`Config.LogRepair`) and car washes (`Config.LogWash`, off).
 
+## 1.0.1: fixes
+
+- The hold of one car per shop can no longer be passed with an unusual shop number.
+- A shop is free again when the player in it is knocked out, gone or far away.
+- Changing something while a payment is being handled no longer shows that change as paid.
+
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store

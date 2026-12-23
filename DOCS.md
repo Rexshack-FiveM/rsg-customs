@@ -67,5 +67,11 @@ Hao's Special Works upgrades, interior and dashboard colours, roof liveries, veh
 ## Not tested in game
 To check: the shutters, how the car stands in each bay, the camera in the small shops, the names of parts, how the build comes back on collecting, and the rollers, soap and sound of the washes.
 
+## 1.0.1: fixes
+
+- The hold of one car per shop can no longer be passed with an unusual shop number.
+- A shop is free again when the player in it is knocked out, gone or far away.
+- Changing something while a payment is being handled no longer shows that change as paid.
+
 ## Support
 https://buymeacoffee.com/rexshack | https://rexshack.tebex.store
