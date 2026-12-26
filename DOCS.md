@@ -78,3 +78,6 @@ The client export `ApplyBuild`, for the cars rsg-housing shows in the garage of 
 
 ## Support
 https://buymeacoffee.com/rexshack | https://rexshack.tebex.store
+
+## 1.2.0: the owned car wash
+The server event `rsg-customs:server:washPaid (src, wash id, price without tax)` fires after a paid wash. rsg-carwash gives its owner a part of what players pay at `innocence`.

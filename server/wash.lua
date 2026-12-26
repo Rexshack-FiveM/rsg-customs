@@ -21,7 +21,8 @@ Callback.register('wash', function(src, index, net, expected)
     if price > (math.tointeger(expected) or -1) then return { ok = false, err = 'err_price', price = price } end
     if price > 0 then
         if not Customs.take(src, price, 'service:carwash') then return Customs.fail('err_funds') end
-        Economy.Collect(price, 'sales tax: car wash')
+        local tax = Economy.Collect(price, 'sales tax: car wash')
+        TriggerEvent('rsg-customs:server:washPaid', src, wash.id, price - tax) -- the owner of rsg-carwash gets a part
     end
     local ms = math.floor(#(wash.finish - wash.start) / W.speed * 1000) + 15000
     inside[index] = { src = src, net = net, till = GetGameTimer() + ms }
