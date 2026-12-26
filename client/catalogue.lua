@@ -147,7 +147,7 @@ function Catalogue.options(veh, id, tab, draft)
     elseif id == 'oldlivery' then
         for i = 0, GetVehicleLiveryCount(veh) - 1 do add({ oldlivery = i }, text(GetLiveryName(veh, i), L('part_n', L('sec_oldlivery'), i + 1))) end
     elseif id == 'whitewalls' then
-        add({ whitewalls = 0 }, text('CMOD_TYR_0', 'Stock Tires')) 
+        add({ whitewalls = 0 }, text('CMOD_TYR_0', 'Stock Tires'))
         if (draft.wheel or -1) == -1 then return out, nil, nil, L('note_wheels') end -- the design only exists on wheels from the shop
         add({ whitewalls = 1 }, text('CMOD_TYR_1', 'Custom Tires'))
     elseif id == 'tyres' then

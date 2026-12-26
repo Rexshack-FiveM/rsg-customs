@@ -1,4 +1,4 @@
-:root{--bg:#0b0e14;--panel:#121722;--panel2:#181e2c;--panel3:#1f2637;--line:#262e42;--tx:#e8ecf5;--mut:#9aa4ba;--ac:#4f8cff;--ok:#2dd4bf;--bad:#fb923c}
+:root{--panel:#121722;--panel2:#181e2c;--panel3:#1f2637;--line:#262e42;--tx:#e8ecf5;--mut:#9aa4ba;--ac:#4f8cff;--ok:#2dd4bf;--bad:#fb923c}
 *{box-sizing:border-box}
 body{margin:0;font-family:'Segoe UI',Inter,system-ui,sans-serif;font-size:14px;color:var(--tx);background:transparent;user-select:none;-webkit-font-smoothing:antialiased;overflow:hidden}
 .hidden{display:none!important}.mut{color:var(--mut)}.small{font-size:12px}

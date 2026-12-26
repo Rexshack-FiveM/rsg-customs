@@ -55,3 +55,6 @@ Cars parked at a mansion of rsg-housing 1.3.0 are shown there with their paint a
 
 ## 1.2.0: the owned car wash
 The server event `rsg-customs:server:washPaid (src, wash id, price without tax)` fires after a paid wash. rsg-carwash gives its owner a part of what players pay at `innocence`.
+
+## 1.2.1: clean-up
+Unused code is gone. Nothing works differently.
