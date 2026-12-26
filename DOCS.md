@@ -62,7 +62,7 @@ From rsg-dealership (server): `rsg-dealership:server:carSpawned (vehicle, plate)
 Channel `customs`: `set rsg_webhook_customs "..."`. Events: `build`, `repair`, `wash`. Switches: `Config.LogBuild`, `Config.LogRepair`, `Config.LogWash`, `Config.LogAlert`.
 
 ## Left out
-Hao's Special Works upgrades, interior and dashboard colours, roof liveries, vehicle extras and the LS Car Meet.
+Hao's Special Works upgrades, interior and dashboard colours, roof liveries, and vehicle extras.
 
 ## Not tested in game
 To check: the shutters, how the car stands in each bay, the camera in the small shops, the names of parts, how the build comes back on collecting, and the rollers, soap and sound of the washes.
@@ -84,3 +84,6 @@ The server event `rsg-customs:server:washPaid (src, wash id, price without tax)`
 
 ## 1.2.1: clean-up
 Unused code is gone. Nothing works differently.
+
+## 1.3.0: the workshop at the car meet
+A seventh shop, inside the LS Car Meet of rsg-carmeet, without an icon on the map (`hidden` in `shared/locations.lua`). Same parts and prices; members get 5, 10 or 15% off everything except repairs, by their car meet level. How the car stands in the bay and where it comes out are estimates to check in game.

@@ -74,9 +74,11 @@ end
 
 ---------------------------------------------------------------- prices
 -- What everything costs for this car, as a number or a list per level. Worked out once per visit, so the price shown is the price charged.
-local function priceList(value)
+-- discount: percent off, for members of the car meet.
+local function priceList(value, discount)
     local factor, V = 1.0, Config.CarValue
     if V and value and value > 0 then factor = math.max(V.min, math.min(V.max, math.sqrt(value / V.base))) end
+    factor = factor * (1 - discount / 100)
     local out = {}
     for key, p in pairs(Config.Prices) do
         if type(p) == 'table' then
@@ -122,6 +124,11 @@ Callback.register('begin', function(src, index, net, seen)
     local car = exports['rsg-dealership']:GetSpawnedCar(net)
     if not car or car.owner ~= d.citizenid then return fail('err_owner') end
     taken[index] = src -- held before the database is asked
+    local discount = 0
+    if shop.club and GetResourceState('rsg-carmeet') == 'started' then
+        local fine, percent = pcall(function() return exports['rsg-carmeet']:Discount(src) end)
+        if fine and type(percent) == 'number' then discount = math.max(0, math.min(100, percent)) end
+    end
     local ok, build = pcall(load, car.plate)
     if not ok or not DoesEntityExist(veh) or not GetPlayerName(src) then
         taken[index] = nil
@@ -137,7 +144,7 @@ Callback.register('begin', function(src, index, net, seen)
             build.paint1, build.paint2, build.pearl, build.wheelcolour = c1, c2, pearl, wheel
         end
     end
-    sessions[src] = { shop = index, veh = veh, net = net, plate = car.plate, label = car.label, build = build, prices = priceList(car.price) }
+    sessions[src] = { shop = index, veh = veh, net = net, plate = car.plate, label = car.label, build = build, prices = priceList(car.price, discount) }
     if GetResourceState('rsg-anticheat') == 'started' then exports['rsg-anticheat']:Grace(src, 8) end -- the car is put in the bay
     local cash, bank = balance(src)
     return { ok = true, build = build, prices = sessions[src].prices, repair = Customs.repairPrice(net), label = car.label, plate = car.plate, cash = cash, bank = bank }

@@ -34,7 +34,7 @@ function DrivenCar()
 end
 
 CreateThread(function()
-    if Config.Blip then for _, s in ipairs(Shops) do MapBlip(s.door, Config.Blip, s.name) end end
+    if Config.Blip then for _, s in ipairs(Shops) do if not s.hidden then MapBlip(s.door, Config.Blip, s.name) end end end
     for i, d in ipairs(ShopDoors) do
         local id = joaat('rsg_customs_door_' .. i)
         if not IsDoorRegisteredWithSystem(id) then AddDoorToSystem(id, joaat(d[1]), d[2].x, d[2].y, d[2].z, false, false, false) end

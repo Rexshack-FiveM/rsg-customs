@@ -5,7 +5,7 @@
 Car customs shops and car washes for the RSG framework. The shops, the parts, the names, the paints and the washes come from the game's own scripts and are part of the base game, so no MLO is needed.
 
 ## The shops
-Los Santos Customs in Burton, La Mesa, at the airport and in Harmony, Beeker's Garage in Paleto Bay, and Benny's.
+Los Santos Customs in Burton, La Mesa, at the airport and in Harmony, Beeker's Garage in Paleto Bay, Benny's, and the workshop inside the LS Car Meet (rsg-carmeet).
 
 1. Drive your own car (bought at rsg-dealership) up to the door. The shutter opens by itself. Press `E`.
 2. The car is put in the bay. Pick a part and it shows on your car straight away. Drag to look around, scroll to zoom.
@@ -58,3 +58,6 @@ The server event `rsg-customs:server:washPaid (src, wash id, price without tax)`
 
 ## 1.2.1: clean-up
 Unused code is gone. Nothing works differently.
+
+## 1.3.0: the workshop at the car meet
+A seventh shop, inside the LS Car Meet of rsg-carmeet, without an icon on the map (`hidden` in `shared/locations.lua`). Same parts and prices; members get 5, 10 or 15% off everything except repairs, by their car meet level. How the car stands in the bay and where it comes out are estimates to check in game.

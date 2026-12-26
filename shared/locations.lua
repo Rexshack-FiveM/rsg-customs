@@ -1,4 +1,5 @@
 -- From the game's own scripts (carmod_shop.c, carwash1.c, carwash2.c).
+-- hidden: no icon on the map.
 -- door: where the prompt shows. bay: where the car stands while it is worked on. exit: where it stands afterwards, facing out.
 Shops = {
     { id = 'burton',  name = 'Los Santos Customs', door = vector3(-354.53, -135.40, 38.19), bay = vector4(-337.0, -137.4, 38.01, 271.0), exit = vector4(-348.04, -137.09, 38.01, 71.42) },
@@ -7,6 +8,8 @@ Shops = {
     { id = 'harmony', name = 'Los Santos Customs', door = vector3(1174.71, 2644.45, 36.76), bay = vector4(1175.02, 2641.0, 36.75, 179.7), exit = vector4(1174.71, 2643.8, 36.76, 0.0) },
     { id = 'paleto',  name = "Beeker's Garage",    door = vector3(113.26, 6624.28, 30.79), bay = vector4(111.78, 6625.31, 30.79, 44.3), exit = vector4(113.26, 6624.28, 30.79, 224.7) },
     { id = 'bennys',  name = "Benny's",            door = vector3(-205.67, -1311.11, 30.30), bay = vector4(-211.89, -1324.11, 29.89, 163.9), exit = vector4(-205.99, -1316.04, 29.89, 358.76) },
+    -- Inside the LS Car Meet (rsg-carmeet). The place comes from am_mp_car_meet_property.c, the headings and the exit are estimates. Members of the meet get a discount.
+    { id = 'carmeet', name = 'LS Car Meet',        door = vector3(-2161.99, 1155.64, -25.37), bay = vector4(-2161.99, 1155.64, -25.37, 90.0), exit = vector4(-2153.5, 1154.2, -25.37, 270.0), hidden = true, club = true },
 }
 
 -- The shutters. They open by themselves when a car comes near.
