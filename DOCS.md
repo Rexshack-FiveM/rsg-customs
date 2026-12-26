@@ -45,7 +45,7 @@ A build is a table of whole numbers, with one key per thing that can be changed 
 The player sits in the car, where rsg-target is off.
 
 ## Exports
-Server: `GetBuild(plate)` (the saved build or `nil`), `IsInShop(src)`. Client: `IsOpen()`.
+Server: `GetBuild(plate)` (the saved build or `nil`), `IsInShop(src)`. Client: `IsOpen()`, `ApplyBuild(vehicle, build)` (only on a car that is not networked).
 
 ## Events used
 From rsg-dealership (server): `rsg-dealership:server:carSpawned (vehicle, plate)`, `rsg-dealership:server:carGone (plate)`, and the export `GetSpawnedCar(netId)`.
@@ -72,6 +72,9 @@ To check: the shutters, how the car stands in each bay, the camera in the small 
 - The hold of one car per shop can no longer be passed with an unusual shop number.
 - A shop is free again when the player in it is knocked out, gone or far away.
 - Changing something while a payment is being handled no longer shows that change as paid.
+
+## 1.1.0
+The client export `ApplyBuild`, for the cars rsg-housing shows in the garage of a mansion.
 
 ## Support
 https://buymeacoffee.com/rexshack | https://rexshack.tebex.store

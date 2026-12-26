@@ -46,6 +46,9 @@ Logged: paid changes (`Config.LogBuild`, alert level from `Config.LogAlert`), re
 - A shop is free again when the player in it is knocked out, gone or far away.
 - Changing something while a payment is being handled no longer shows that change as paid.
 
+## 1.1.0
+Cars parked at a mansion of rsg-housing 1.3.0 are shown there with their paint and parts.
+
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store

@@ -54,6 +54,11 @@ function ApplyBuild(veh, b)
     applyLocal(veh, b)
 end
 
+-- For cars that only exist in this game, like the ones shown in the garage of a mansion (rsg-housing).
+exports('ApplyBuild', function(veh, build)
+    if type(build) == 'table' and DoesEntityExist(veh) and not NetworkGetEntityIsNetworked(veh) then ApplyBuild(veh, build) end
+end)
+
 -- Once more for whoever takes the wheel: the game that drives the car is the one whose tyres count.
 CreateThread(function()
     local last = 0
