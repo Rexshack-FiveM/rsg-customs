@@ -48,7 +48,7 @@ The player sits in the car, where rsg-target is off.
 Server: `GetBuild(plate)` (the saved build or `nil`), `IsInShop(src)`. Client: `IsOpen()`, `ApplyBuild(vehicle, build)` (only on a car that is not networked).
 
 ## Events used
-From rsg-dealership (server): `rsg-dealership:server:carSpawned (vehicle, plate)`, `rsg-dealership:server:carGone (plate)`, and the export `GetSpawnedCar(netId)`.
+From rsg-dealership (server): `rsg-dealership:server:carSpawned (vehicle, plate)`, `rsg-dealership:server:carGone (plate)`, `rsg-dealership:server:plateChanged (old, new)`, and the export `GetSpawnedCar(netId)`.
 
 ## Database
 `rsg_customs_vehicles`: `plate` (key), `build` (JSON), `spent`, `updated`. A row is removed when the car is repossessed or the character of its owner is deleted.
@@ -90,3 +90,6 @@ A seventh shop, inside the LS Car Meet of rsg-carmeet, without an icon on the ma
 
 ## 1.3.1: fix
 The shop menu no longer shows the word "null" in sections without tabs.
+
+## 1.3.2: custom number plates
+A car that gets another number plate (rsg-dealership 1.15.0, rsg-mechanic 1.3.0) keeps its parts and paint.

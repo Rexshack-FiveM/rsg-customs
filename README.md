@@ -64,3 +64,6 @@ A seventh shop, inside the LS Car Meet of rsg-carmeet, without an icon on the ma
 
 ## 1.3.1: fix
 The shop menu no longer shows the word "null" in sections without tabs.
+
+## 1.3.2: custom number plates
+A car that gets another number plate (rsg-dealership 1.15.0, rsg-mechanic 1.3.0) keeps its parts and paint.

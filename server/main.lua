@@ -14,6 +14,10 @@ MySQL.ready(function()
     if Config.AutoDatabase then
         MySQL.query.await('CREATE TABLE IF NOT EXISTS rsg_customs_vehicles (plate VARCHAR(8) NOT NULL PRIMARY KEY, build TEXT NOT NULL, spent INT UNSIGNED NOT NULL DEFAULT 0, updated INT UNSIGNED NOT NULL DEFAULT 0)')
     end
+    -- Plates that changed while this resource was not running (rsg-dealership 1.15.0).
+    if (tonumber(MySQL.scalar.await("SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'rsg_dealership_plates'")) or 0) > 0 then
+        MySQL.update.await('UPDATE IGNORE rsg_customs_vehicles c JOIN rsg_dealership_plates p ON p.plate = c.plate JOIN rsg_dealership_vehicles v ON v.id = p.vehicle SET c.plate = v.plate')
+    end
 end)
 
 ---------------------------------------------------------------- shared with the car wash
@@ -243,6 +247,13 @@ end)
 -- Repossessed, or its owner's character was deleted.
 AddEventHandler('rsg-dealership:server:carGone', function(plate)
     MySQL.update('DELETE FROM rsg_customs_vehicles WHERE plate = ?', { plate })
+end)
+
+-- The car got another number plate: its build goes along.
+AddEventHandler('rsg-dealership:server:plateChanged', function(old, new)
+    for _, s in pairs(sessions) do if s.plate == old then s.plate = new end end
+    MySQL.update.await('DELETE FROM rsg_customs_vehicles WHERE plate = ?', { new }) -- nobody had this plate, so this is a leftover
+    MySQL.update.await('UPDATE rsg_customs_vehicles SET plate = ? WHERE plate = ?', { new, old })
 end)
 
 exports('GetBuild', function(plate) return type(plate) == 'string' and load((plate:gsub('%s+$', ''))) or nil end)
