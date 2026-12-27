@@ -61,3 +61,6 @@ Unused code is gone. Nothing works differently.
 
 ## 1.3.0: the workshop at the car meet
 A seventh shop, inside the LS Car Meet of rsg-carmeet, without an icon on the map (`hidden` in `shared/locations.lua`). Same parts and prices; members get 5, 10 or 15% off everything except repairs, by their car meet level. How the car stands in the bay and where it comes out are estimates to check in game.
+
+## 1.3.1: fix
+The shop menu no longer shows the word "null" in sections without tabs.

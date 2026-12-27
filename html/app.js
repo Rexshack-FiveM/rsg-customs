@@ -67,7 +67,7 @@ function draw() {
   const focus = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.k : null;
   const total = P ? P.total : 0, count = P ? P.count : 0, short = total > Math.max(S.cash, S.bank);
   const sec = S.sections.find(s => s.id === section);
-  app.querySelector('aside').replaceChildren(
+  app.querySelector('aside').replaceChildren(...[
     h('header', null, h('div', { class: 'who' }, h('h1', null, S.shop), h('div', null, h('span', { class: 'mut' }, S.car), h('span', { class: 'plate' }, S.plate))),
       h('button', { class: 'icon', title: t('close'), 'aria-label': t('close'), 'data-k': 'x', onclick: leave }, ico('x'))),
     h('nav', { 'aria-label': t('groups') }, GROUPS.filter(g => inGroup(g).length).map(g => h('button', { class: g === group ? 'on' : '', 'aria-pressed': String(g === group), 'data-k': 'g' + g, onclick: () => { if (busy) return; group = g; open(inGroup(g)[0].id); } }, t('group_' + g)))),
@@ -82,7 +82,7 @@ function draw() {
       h('div', { class: 'acts' },
         h('button', { class: 'icon', title: t('undo'), 'aria-label': t('undo'), 'data-k': 'undo', disabled: !count, onclick: () => ask('reset') }, ico('undo')),
         h('button', { class: 'pri', 'data-k': 'pay', disabled: !count || short, onclick: pay }, total > 0 || !count ? t('pay', money(total)) : t('save'))),
-      S.damaged && S.repair ? h('button', { 'data-k': 'fix', onclick: repair }, ico('wrench'), t('repair', money(S.repair))) : null));
+      S.damaged && S.repair ? h('button', { 'data-k': 'fix', onclick: repair }, ico('wrench'), t('repair', money(S.repair))) : null)].filter(Boolean));
   const m = app.querySelector('main'); m.scrollTop = at; app.querySelector('.sections').scrollTop = atS;
   if (focus) { const f = app.querySelector('[data-k="' + focus + '"]'); if (f) f.focus({ preventScroll: true }); }
 }
