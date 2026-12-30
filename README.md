@@ -67,3 +67,6 @@ The shop menu no longer shows the word "null" in sections without tabs.
 
 ## 1.3.2: custom number plates
 A car that gets another number plate (rsg-dealership 1.15.0, rsg-mechanic 1.3.0) keeps its parts and paint.
+
+## 1.3.3: fix
+The refund for a car that could not be saved still arrives when the player leaves the server in that moment. Needs rsg-core 2.24.0.

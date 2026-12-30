@@ -195,6 +195,7 @@ Callback.register('pay', function(src, changes, expected)
         if #list == 0 then return fail('err_nothing') end
         if total > (math.tointeger(expected) or -1) then return fail('err_price') end
         local from
+        local cid = core:GetCitizenId(src) -- a refund still arrives when the player leaves meanwhile
         if total > 0 then
             from = Customs.take(src, total, 'service:customs')
             if not from then return fail('err_funds') end
@@ -203,7 +204,7 @@ Callback.register('pay', function(src, changes, expected)
             'INSERT INTO rsg_customs_vehicles (plate, build, spent, updated) VALUES (?, ?, ?, ?) ON DUPLICATE KEY UPDATE build = VALUES(build), spent = spent + VALUES(spent), updated = VALUES(updated)',
             { s.plate, json.encode(build), total, os.time() })
         if not saved or not rows then
-            if from then core:AddMoney(src, from, total, 'refund:customs') end
+            if from then core:PayCharacter(cid, from, total, 'refund:customs') end
             return fail('err_generic')
         end
         if total > 0 then Economy.Collect(total, 'sales tax: customs') end
