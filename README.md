@@ -70,3 +70,6 @@ A car that gets another number plate (rsg-dealership 1.15.0, rsg-mechanic 1.3.0)
 
 ## 1.3.3: fix
 The refund for a car that could not be saved still arrives when the player leaves the server in that moment. Needs rsg-core 2.24.0.
+
+## License
+Copyright (C) 2026 RexShack. Released under the [GNU General Public License v3.0](LICENSE) (GPLv3).
